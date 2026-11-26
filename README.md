@@ -1,6 +1,6 @@
 # Fibonacci
 
-API Spring Boot qui calcule Fibonacci en récursif.
+API Spring Boot qui calcule Fibonacci en récursif, avec un cache en mémoire.
 
 **Prérequis :** Java 21 (Maven est fourni par le wrapper).
 
@@ -33,7 +33,7 @@ Réponse (la durée varie) :
 
 `n` doit être compris entre 0 et 45, sinon l'API répond `400`. La valeur est un `BigInteger`.
 
-> Le calcul récursif, sans cache, est exponentiel : le temps de réponse explose quand `n` grandit. Au-delà de 45, une requête ne se terminerait pas en un temps raisonnable, d'où la limite.
+> Sans cache, le calcul récursif est exponentiel. Chaque valeur calculée (y compris les valeurs intermédiaires) est donc mémorisée : le premier calcul est linéaire en `n`, et un `n` déjà calculé est lu directement dans le cache. Le cache est propre à chaque instance et vidé au redémarrage.
 
 ## Test de charge (Gatling)
 
