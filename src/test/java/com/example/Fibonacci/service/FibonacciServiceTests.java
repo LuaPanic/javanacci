@@ -21,8 +21,14 @@ class FibonacciServiceTests {
 
 	@Test
 	@Timeout(value = 5, threadMode = Timeout.ThreadMode.SEPARATE_THREAD)
-	void computesMaxValueThanksToCache() {
+	void computesBeyondLongThanksToCache() {
 		assertThat(service.fibonacci(92)).isEqualTo(BigInteger.valueOf(7_540_113_804_746_346_429L));
+		assertThat(service.fibonacci(100)).isEqualTo(new BigInteger("354224848179261915075"));
+	}
+
+	@Test
+	void largeColdValueDoesNotOverflowStack() {
+		assertThat(service.fibonacci(100_000).bitLength()).isEqualTo(69_424);
 	}
 
 }

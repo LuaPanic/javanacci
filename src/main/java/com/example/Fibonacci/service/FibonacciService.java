@@ -13,7 +13,16 @@ public class FibonacciService {
 
 	private final Map<Integer, BigInteger> cache = new ConcurrentHashMap<>();
 
+	private static final int WARMUP_STEP = 1_000;
+
 	public BigInteger fibonacci(int n) {
+		for (int i = WARMUP_STEP; i < n; i += WARMUP_STEP) {
+			compute(i);
+		}
+		return compute(n);
+	}
+
+	private BigInteger compute(int n) {
 		if (n < 2) {
 			return BigInteger.valueOf(n);
 		}
@@ -21,7 +30,7 @@ public class FibonacciService {
 		if (cached != null) {
 			return cached;
 		}
-		BigInteger value = fibonacci(n - 1).add(fibonacci(n - 2));
+		BigInteger value = compute(n - 1).add(compute(n - 2));
 		cache.put(n, value);
 		return value;
 	}
