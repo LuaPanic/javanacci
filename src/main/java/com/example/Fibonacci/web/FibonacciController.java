@@ -22,8 +22,9 @@ public class FibonacciController {
 
 	@GetMapping("/{n}")
 	public FibonacciResponse fibonacci(@PathVariable int n) {
-		if (n < 0) {
-			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "n doit être positif ou nul");
+		if (n < 0 || n > FibonacciService.MAX_N) {
+			throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+					"n doit être compris entre 0 et " + FibonacciService.MAX_N);
 		}
 		long start = System.nanoTime();
 		BigInteger value = fibonacciService.fibonacci(n);

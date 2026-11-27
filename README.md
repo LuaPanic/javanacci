@@ -31,9 +31,9 @@ Réponse (la durée varie) :
 {"n":10,"value":55,"durationMicros":12}
 ```
 
-`n` doit être positif ou nul, sinon l'API répond `400`. Il n'y a pas de limite haute : la valeur est un `BigInteger`.
+`n` doit être compris entre 0 et 45, sinon l'API répond `400`. La valeur est un `BigInteger`.
 
-> Le calcul récursif, sans cache, est exponentiel : le temps de réponse explose quand `n` grandit. Au-delà d'environ 45, une requête ne se termine pas en un temps raisonnable.
+> Le calcul récursif, sans cache, est exponentiel : le temps de réponse explose quand `n` grandit. Au-delà de 45, une requête ne se terminerait pas en un temps raisonnable, d'où la limite.
 
 ## Test de charge (Gatling)
 

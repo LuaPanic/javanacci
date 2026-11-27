@@ -29,4 +29,9 @@ class FibonacciApplicationTests {
 		mvc.perform(get("/fibonacci/-1")).andExpect(status().isBadRequest());
 	}
 
+	@Test
+	void rejectsAboveMax() throws Exception {
+		mvc.perform(get("/fibonacci/46")).andExpect(status().isBadRequest());
+	}
+
 }
