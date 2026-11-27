@@ -1,17 +1,17 @@
 package com.example.Fibonacci.service;
 
+import java.math.BigInteger;
+
 import org.springframework.stereotype.Service;
 
 @Service
 public class FibonacciService {
 
-	public static final int MAX_N = 92;
-
-	public long fibonacci(int n) {
+	public BigInteger fibonacci(int n) {
 		if (n < 2) {
-			return n;
+			return BigInteger.valueOf(n);
 		}
-		return fibonacci(n - 1) + fibonacci(n - 2);
+		return fibonacci(n - 1).add(fibonacci(n - 2));
 	}
 
 }

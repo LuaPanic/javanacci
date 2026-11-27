@@ -1,4 +1,6 @@
 package com.example.Fibonacci.web;
 
-public record FibonacciResponse(int n, long value, long durationMicros) {
+import java.math.BigInteger;
+
+public record FibonacciResponse(int n, BigInteger value, long durationMicros) {
 }

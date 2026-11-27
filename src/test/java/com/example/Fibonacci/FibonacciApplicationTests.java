@@ -25,8 +25,8 @@ class FibonacciApplicationTests {
 	}
 
 	@Test
-	void rejectsOutOfRange() throws Exception {
-		mvc.perform(get("/fibonacci/93")).andExpect(status().isBadRequest());
+	void rejectsNegative() throws Exception {
+		mvc.perform(get("/fibonacci/-1")).andExpect(status().isBadRequest());
 	}
 
 }
