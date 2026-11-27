@@ -37,17 +37,22 @@ Réponse (la durée varie) :
 
 ## Test de charge (Gatling)
 
-Démarrer l'application, puis lancer `.\mvnw gatling:test` dans un second terminal.
+Démarrer l'application, puis lancer `.\mvnw gatling:test` dans un second terminal. Pour mesurer les performances, démarrer l'application avec le jar : `spring-boot:run` peut limiter les optimisations de la JVM.
 
-Par défaut, le scénario monte de 1 à 20 nouveaux utilisateurs par seconde pendant 30 s, puis reste à 20 par seconde pendant 1 min. Chaque utilisateur appelle une fois `/fibonacci/30`. Le test échoue s'il y a au moins 1 % de requêtes en erreur ou si le 95e centile atteint 1 s.
+Chaque requête appelle `/fibonacci/{n}` avec un `n` tiré au hasard entre 0 et `maxN`. Le nombre d'utilisateurs simultanés monte de 1 à `users` pendant 30 s, puis reste à `users` pendant 1 min. Chaque utilisateur envoie une requête sans pause ; dès qu'il a sa réponse, un autre le remplace. Le test échoue s'il y a au moins 1 % de requêtes en erreur.
 
-Ces valeurs se règlent en ligne de commande (les guillemets sont nécessaires sous PowerShell). Des valeurs élevées peuvent saturer l'application et faire échouer le test :
+| Réglage | Rôle | Par défaut |
+|---|---|---|
+| `-Dusers` | Nombre d'utilisateurs simultanés | 50 |
+| `-DmaxN` | Plus grande valeur de `n` tirée | 35 |
 
 ```powershell
-.\mvnw gatling:test "-Dn=35" "-Dusers=50"
+.\mvnw gatling:test -Dusers=200 -DmaxN=30
 ```
 
-Le rapport HTML est généré dans `target/gatling/<simulation>-<date>/index.html`.
+Sans cache, le coût explose avec `maxN` : l'augmenter progressivement. Un calcul déjà lancé continue sur le serveur même si Gatling a abandonné la requête.
+
+Le rapport HTML est généré dans `target/gatling/<simulation>-<date>/index.html`. Il contient une ligne par valeur de `n`, ce qui permet de comparer leurs temps de réponse. Gatling tournant sur la même machine que l'application, les deux se partagent le processeur.
 
 ## Supervision (Actuator)
 

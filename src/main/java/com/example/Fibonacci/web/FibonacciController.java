@@ -1,12 +1,11 @@
 package com.example.Fibonacci.web;
 
-import com.example.Fibonacci.service.FibonacciService;
-import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.server.ResponseStatusException;
+
+import com.example.Fibonacci.service.FibonacciService;
 
 @RestController
 @RequestMapping("/fibonacci")
@@ -20,10 +19,10 @@ public class FibonacciController {
 
 	@GetMapping("/{n}")
 	public FibonacciResponse fibonacci(@PathVariable int n) {
-		if (n < 0 || n > FibonacciService.MAX_N) {
-			throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
-					"n doit être compris entre 0 et " + FibonacciService.MAX_N);
-		}
+		// // if (n < 0 || n > FibonacciService.MAX_N) {
+		// 	throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+		// 			"n doit être compris entre 0 et " + FibonacciService.MAX_N);
+		// }
 		long start = System.nanoTime();
 		long value = fibonacciService.fibonacci(n);
 		long durationMicros = (System.nanoTime() - start) / 1_000;
